@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=yes">
+<title>Nitesh</title>
+<script src="https://cdn.jsdelivr.net/npm/qrcode/build/qrcode.min.js"></script>
+
+<!-- ✅ Favicon -->
+<link rel="icon" type="image/png" href="vecteezy_78-years-anniversary-celebration-logotype-red-lin-generative_27730484.png">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+  background: linear-gradient(135deg, #ff2002 0%, #03b6ec 100% , #d3c503bb 10% );
+  display: flex;
+  color: white;
+  height: 100vh;
+  width: 100vw;
+}
+
+.container {
+  display: flex;
+  width: 100%;
+  height: 100%;
+}
+
+.left-panel {
+  width: 40%;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(10px);
+  border-right: 1px solid rgba(255, 255, 255, 0.2);
+  height: 100%;
+  overflow-y: auto;
+}
+
+.right-panel {
+  width: 60%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem;
+  height: 100%;
+  overflow-y: auto;
+}
+
+h1 {
+  font-size: 2.5rem;
+  margin-bottom: 2rem;
+  font-weight: 700;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+h1::before {
+  content: "🤑";
+  font-size: 2rem;
+}
+
+input {
+  width: 100%;
+  padding: 1.2rem;
+  font-size: 2rem;
+  border-radius: 15px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.15);
+  color: white;
+  margin-bottom: 1.5rem;
+  outline: none;
+  font-weight: 600;
+  text-align: center;
+}
+
+input:focus {
+  border-color: #ffd700;
+  background: rgba(158, 6, 6, 0.25);
+  box-shadow: 0 0 20px rgba(9, 255, 0, 0.3);
+}
+
+input::placeholder {
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 1.2rem;
+}
+
+.quick-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.8rem;
+  margin-bottom: 1.5rem;
+}
+
+.quick-btn {
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+  padding: 1rem;
+  font-size: 1.3rem;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  cursor: pointer;
+  transition: all 0.2s;
+  font-weight: 600;
+  backdrop-filter: blur(5px);
+}
+
+.quick-btn:active {
+  background: rgba(255, 255, 255, 0.4);
+  transform: scale(0.97);
+}
+
+.action-row {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.generate-btn, .reset-btn {
+  flex: 1;
+  padding: 1rem;
+  font-size: 1.1rem;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.generate-btn {
+  background: #22c55e;
+  color: white;
+  box-shadow: 0 4px 15px rgba(34, 197, 94, 0.3);
+}
+
+.reset-btn {
+  background: #ef4444;
+  color: white;
+  box-shadow: 0 4px 15px rgba(239, 68, 68, 0.3);
+}
+
+.generate-btn:active, .reset-btn:active {
+  transform: scale(0.97);
+}
+
+.amount-big {
+  font-size: 4.5rem;
+  font-weight: 800;
+  margin-bottom: 1.5rem;
+  text-shadow: 0 0 30px rgba(255,255,255,0.5);
+  background: linear-gradient(135deg, #fff, #ff0000);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  line-height: 1;
+}
+
+.qr-container {
+  background: white;
+  padding: 1rem;
+  border-radius: 20px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+  margin-bottom: 1rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.qr-container canvas {
+  width: 250px !important;
+  height: 250px !important;
+  display: block;
+  border-radius: 10px;
+}
+
+.txn-id {
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.9);
+  background: rgba(0, 0, 0, 0.3);
+  padding: 0.5rem 1rem;
+  border-radius: 30px;
+  margin-bottom: 1.5rem;
+  font-family: monospace;
+  text-align: center;
+}
+
+.upi-apps {
+  display: flex;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 0.5rem;
+  width: 100%;
+}
+
+.upi-app-btn {
+  background: white;
+  border: none;
+  padding: 0.8rem 1.5rem;
+  border-radius: 40px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  color: #333;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  min-width: 110px;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.upi-app-btn:active {
+  transform: scale(0.95);
+  background: #f0f0f0;
+}
+
+.upi-app-btn.gpay { background: #fff; color: #5f6368; }
+.upi-app-btn.phonepe { background: #fff; color: #5f259f; }
+.upi-app-btn.paytm { background: #fff; color: #00b9f1; }
+.upi-app-btn.bhim { background: #fff; color: #004e8f; }
+
+.hint-text {
+  font-size: 0.85rem;
+  opacity: 0.7;
+  margin-top: 1rem;
+}
+
+.payee-details {
+  background: rgba(255, 255, 255, 0.1);
+  padding: 0.8rem;
+  border-radius: 12px;
+  margin-bottom: 1rem;
+  font-size: 0.95rem;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.payee-details span {
+  color: #ffd700;
+  font-weight: bold;
+}
+
+@media (max-width: 800px) {
+  .container {
+    flex-direction: column;
+  }
+  
+  .left-panel, .right-panel {
+    width: 100%;
+    height: 50%;
+  }
+  
+  .left-panel {
+    border-right: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 1.5rem;
+  }
+  
+  .right-panel {
+    padding: 1.5rem;
+  }
+  
+  .quick-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  
+  .qr-container canvas {
+    width: 200px !important;
+    height: 200px !important;
+  }
+}
+
+@media (max-width: 500px) {
+  .quick-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .left-panel, .right-panel {
+    padding: 1rem;
+  }
+  
+  h1 {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+  }
+  
+  input {
+    padding: 0.8rem;
+    font-size: 1.5rem;
+  }
+  
+  .amount-big {
+    font-size: 3rem;
+  }
+  
+  .upi-apps {
+    gap: 0.5rem;
+  }
+  
+  .upi-app-btn {
+    padding: 0.6rem 1rem;
+    font-size: 0.9rem;
+    min-width: 90px;
+  }
+}
+</style>
+</head>
+<body>
+
+<script>
+/* ===== CONFIGURATION - YOUR DETAILS WILL SHOW IN ALL APPS ===== */
+const CONFIG = {
+  stallName: "78 Payments",
+  upiID: "nitesh078@fam",   // Your UPI ID (VPA)
+  payeeName: "78",      // This name will show in all payment apps
+  currency: "INR",
+  merchantCode: "78-2025"        // Optional: Your merchant code
+};
+/* ============================================================ */
+</script>
+
+<div class="container">
+  <div class="left-panel">
+    <h1 id="stallTitle"></h1>
+    
+    <!-- Payee Details Display -->
+    <div class="payee-details" id="payeeDetails"></div>
+
+    <input id="amountInput" type="number" placeholder="Enter Amount" autofocus>
+
+    <div class="quick-grid">
+      <button class="quick-btn" onclick="setAmount(50)">₹50</button>
+      <button class="quick-btn" onclick="setAmount(100)">₹100</button>
+      <button class="quick-btn" onclick="setAmount(200)">₹200</button>
+      <button class="quick-btn" onclick="setAmount(500)">₹500</button>
+    </div>
+
+    <div class="action-row">
+      <button class="generate-btn" onclick="generateQR()">Generate QR</button>
+      <button class="reset-btn" onclick="resetAll()">Next Customer</button>
+    </div>
+    
+    <div class="hint-text">
+      ⚡ Enter amount and tap Generate
+    </div>
+  </div>
+
+  <div class="right-panel">
+    <div class="amount-big" id="amountText"></div>
+    
+    <div class="qr-container" id="qr"></div>
+    
+    <div class="txn-id" id="txnText"></div>
+
+    <!-- UPI Apps Row -->
+    <div class="upi-apps" id="upiApps"></div>
+  </div>
+</div>
+
+<script>
+// Set stall name and payee details
+document.getElementById("stallTitle").innerHTML = CONFIG.stallName;
+document.getElementById("payeeDetails").innerHTML = `
+  Paying to: <span>${CONFIG.payeeName}</span> 
+`;
+
+let currentUPI = "";
+let currentAmount = "";
+let currentTxn = "";
+
+// Quick amount function
+function setAmount(val) {
+  document.getElementById("amountInput").value = val;
+  generateQR();
+}
+
+// Generate QR Code with proper parameters
+function generateQR() {
+  const amt = document.getElementById("amountInput").value;
+  if (!amt || amt <= 0) {
+    alert("Please enter a valid amount");
+    return;
+  }
+  
+  currentAmount = amt;
+  currentTxn = "78" + Date.now() + Math.floor(Math.random() * 1000);
+
+  // Enhanced UPI parameters for better app compatibility
+  const upiParams = new URLSearchParams({
+    pa: CONFIG.upiID,                    // Payee address (UPI ID)
+    pn: CONFIG.payeeName,                 // Payee name - THIS WILL SHOW IN APPS
+    am: amt,                              // Amount
+    cu: CONFIG.currency,                   // Currency
+    tn: currentTxn,                        // Transaction note
+    mc: CONFIG.merchantCode || "78FEST",   // Merchant code
+    mode: "pay"                            // Payment mode
+  });
+
+  currentUPI = `upi://pay?${upiParams.toString()}`;
+
+  document.getElementById("amountText").innerText = `₹${amt}`;
+  document.getElementById("txnText").innerHTML = `🔖 ${CONFIG.payeeName} | TXN: ${currentTxn}`;
+
+  // Clear previous QR
+  const qrContainer = document.getElementById("qr");
+  qrContainer.innerHTML = "";
+
+  // Generate new QR
+  QRCode.toCanvas(document.createElement("canvas"), currentUPI, {
+    width: 250,
+    margin: 1,
+    color: {
+      dark: "#000000",
+      light: "#FFFFFF"
+    }
+  }, function(err, canvas) {
+    if (!err) {
+      qrContainer.appendChild(canvas);
+    }
+  });
+}
+
+// Reset everything
+function resetAll() {
+  document.getElementById("amountInput").value = "";
+  document.getElementById("amountText").innerText = "";
+  document.getElementById("txnText").innerHTML = "";
+  document.getElementById("qr").innerHTML = "";
+  document.getElementById("amountInput").focus();
+  currentUPI = "";
+  currentAmount = "";
+  currentTxn = "";
+}
+
+// Open UPI app - ENHANCED with all parameters
+function openUPIApp(appType) {
+  if (!currentAmount || currentAmount <= 0) {
+    alert("Please generate QR first");
+    return;
+  }
+  
+  // Create parameters that will show correctly in all apps
+  const params = {
+    pa: CONFIG.upiID,
+    pn: CONFIG.payeeName,  // This is KEY - your name will show in the app
+    am: currentAmount,
+    tn: currentTxn || ("78" + Date.now()),
+    cu: "INR",
+    mc: CONFIG.merchantCode || "78",
+    mode: "pay"
+  };
+  
+  const queryString = Object.entries(params)
+    .map(([key, val]) => `${key}=${encodeURIComponent(val)}`)
+    .join('&');
+  
+  let intentUrl = "";
+  
+  // App-specific URLs with all parameters
+  switch(appType) {
+    case 'gpay':
+      intentUrl = `tez://upi/pay?${queryString}`;
+      break;
+    case 'phonepe':
+      intentUrl = `phonepe://pay?${queryString}`;
+      break;
+    case 'paytm':
+      intentUrl = `paytmmp://pay?${queryString}`;
+      break;
+    case 'bhim':
+      intentUrl = `bhim://upi/pay?${queryString}`;
+      break;
+    default:
+      intentUrl = `upi://pay?${queryString}`;
+  }
+  
+  // Try to open the app
+  window.location.href = intentUrl;
+  
+  // Show confirmation that app should open
+  setTimeout(function() {
+    if (!document.hidden) {
+      const webUrl = `https://${appType}.com/pay?${queryString}`;
+      if(confirm("Tap OK to open in browser (if app didn't open automatically)")) {
+        window.open(webUrl, '_blank');
+      }
+    }
+  }, 1000);
+}
+
+// Create UPI app buttons with enhanced styling
+function createUPIButtons() {
+  const container = document.getElementById('upiApps');
+  container.innerHTML = '';
+  
+  const apps = [
+    { name: 'Google Pay', id: 'gpay', emoji: '📱', class: 'gpay' },
+    { name: 'PhonePe', id: 'phonepe', emoji: '📲', class: 'phonepe' },
+    { name: 'Paytm', id: 'paytm', emoji: '⚡', class: 'paytm' },
+    { name: 'BHIM', id: 'bhim', emoji: '🇮🇳', class: 'bhim' },
+    { name: 'Other', id: 'other', emoji: '🔗', class: '' }
+  ];
+  
+  apps.forEach(app => {
+    const btn = document.createElement('button');
+    btn.className = `upi-app-btn ${app.class}`;
+    btn.innerHTML = `${app.emoji} ${app.name}`;
+    btn.onclick = function(e) {
+      e.preventDefault();
+      openUPIApp(app.id);
+    };
+    container.appendChild(btn);
+  });
+}
+
+// Enter key handler
+document.getElementById("amountInput").addEventListener("keypress", function(e) {
+  if (e.key === "Enter") {
+    generateQR();
+  }
+});
+
+// Initialize buttons
+createUPIButtons();
+
+// Auto focus
+window.onload = function() {
+  document.getElementById("amountInput").focus();
+};
+
+// Prevent body scroll on mobile
+document.body.addEventListener('touchmove', function(e) {
+  e.preventDefault();
+}, { passive: false });
+</script>
+
+</body>
+</html>
